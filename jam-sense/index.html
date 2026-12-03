@@ -8,33 +8,33 @@
 :root{color-scheme:light;--ink:#202623;--muted:#505b55;--accent:#245d50;--line:#dce4df;--wash:#f6f8f6;--amber:#72501e}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:clamp(16px,1.3vw,21px)/1.55 system-ui,sans-serif;min-height:100vh}
-main{max-width:1180px;margin:auto;padding:clamp(30px,7vw,100px) clamp(20px,5vw,70px)}
+main{max-width:1180px;margin:auto;padding:clamp(24px,4vw,56px) clamp(20px,5vw,70px)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .kicker{color:var(--accent);font-size:.8rem;font-weight:650}
 h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
-h1{font-size:clamp(64px,9vw,114px);line-height:1;margin:14px 0 17px}
+h1{font-size:clamp(54px,7vw,88px);line-height:1;margin:14px 0 17px}
 p{margin:.5em 0}
 .subtitle{font-size:clamp(20px,2.4vw,30px);max-width:34ch;line-height:1.28}
 .team{color:var(--muted);margin:18px 0}
-.orbit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,3vw,42px);border-top:1px solid var(--line);margin-top:48px;padding-top:29px}
+.orbit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,3vw,42px);border-top:1px solid var(--line);margin-top:26px;padding-top:17px}
 .orb{background:transparent;border:0;display:grid;justify-items:center;gap:12px;padding:4px 0 8px;min-width:0;font-size:clamp(13px,1.5vw,20px);font-weight:620;text-align:center;border-radius:4px}
-.platform{width:clamp(48px,8vw,100px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #b7c9c0;border-radius:50%;background:#eef3f0;color:var(--accent);font-size:1.3em;font-weight:400;transition:background .18s,border-color .18s}
+.platform{width:clamp(43px,6vw,76px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #b7c9c0;border-radius:50%;background:#eef3f0;color:var(--accent);font-size:1.3em;font-weight:400;transition:background .18s,border-color .18s}
 .orb:hover .platform,.orb:focus-visible .platform{background:#e2ece6;border-color:var(--accent)}
-.overview-nav{margin-top:30px}
-dialog{margin:auto;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:min(1090px,94vw);max-height:92dvh;padding:0;box-shadow:0 12px 45px #18292018}
-dialog::backdrop{background:#f6f8f6e8}
-.frame{padding:clamp(17px,5vw,54px)}
-nav,.demohead,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-nav,.demohead{justify-content:space-between}
-nav{margin-bottom:26px}
+.overview-nav{margin-top:17px;display:flex;align-items:center;gap:8px}
+#position{margin-left:5px}
+#pitch{position:relative;margin:15px 0 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);transform-origin:center top;overflow-anchor:none;max-height:min(480px,48vh);overflow:auto}
+.frame{padding:clamp(15px,3vw,32px)}
+ .demohead,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demohead{justify-content:space-between}
+
 .control{padding:5px 12px;border:1px solid #c1ccc5;border-radius:4px;background:white}
 .control:hover:not(:disabled){background:var(--wash);border-color:var(--accent)}
 .control.primary,#start{background:var(--accent);border-color:var(--accent);color:white}
 .control:disabled{opacity:.42;cursor:default}
-h2{font-size:clamp(33px,5vw,62px);line-height:1.07;margin:0 0 19px;max-width:22ch}
+h2{font-size:clamp(29px,4vw,50px);line-height:1.07;margin:0 0 19px;max-width:22ch}
 .lede{color:var(--muted);max-width:60ch}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:12px 0}
 .tile{border-top:1px solid var(--line);padding:13px 0}
 .tile b{display:block;color:var(--accent);margin-bottom:5px}
 .small{font-size:.82rem;color:var(--muted)}
@@ -58,11 +58,16 @@ progress{width:100%;height:7px;accent-color:var(--accent);display:block;margin:1
 <button class="orb" data-section="business"><span class="platform" aria-hidden="true">◎</span><span class="orb-label">Business</span></button>
 <button class="orb" data-section="pilot"><span class="platform" aria-hidden="true">✓</span><span class="orb-label">Pilot</span></button>
 </div>
-<div class="overview-nav"><button class="control" id="start" aria-label="Next section, start the presentation">Next →</button></div>
+<div class="overview-nav" aria-label="Slide navigation">
+<button class="control" id="previous" aria-label="Previous section" disabled>←</button>
+<button class="control" id="start" aria-label="Next section">Next →</button>
+<button class="control" id="overview" disabled>Close</button>
+<span class="small" id="position" aria-live="polite">Overview</span>
+</div>
+<section id="pitch" aria-labelledby="section-title" hidden>
+<div class="frame" id="section-body"></div>
+</section>
 </main>
-<dialog id="pitch" aria-labelledby="section-title">
-<div class="frame"><nav aria-label="Slide navigation"><span class="kicker" id="section-number"></span><div class="controls"><button class="control" id="previous" aria-label="Previous section">←</button><button class="control" id="next" aria-label="Next section">→</button><button class="control" id="overview">Overview</button></div></nav><div id="section-body"></div></div>
-</dialog>
 <template id="problem"><h2 id="section-title">Ships need time to double-check GPS</h2><p class="lede">A ship approaching port may encounter unreliable satellite navigation before its crew learns about the local problem.</p><div class="tiles"><div class="tile"><b>Ship</b>The crew needs to know when to cross-check its position.</div><div class="tile"><b>Vessel traffic team</b>The team needs a useful local signal to review alongside its existing warnings.</div><div class="tile"><b>Why Finland</b>Finland and 13 other countries raised maritime safety concerns about GNSS interference in January 2026.</div></div><p class="small"><a href="https://valtioneuvosto.fi/-/1410829/itameren-ja-pohjanmeren-rantavaltiot-gnss-hairinta-on-lisannyt-merenkulun-turvallisuusriskeja?languageId=en_US" target="_blank" rel="noopener">Finnish Ministry of Transport and Communications</a></p></template>
 <template id="idea"><h2 id="section-title">Give the port another source of warning</h2><div class="tiles"><div class="tile"><b>Observe</b>Use GPS-quality readings from participating mobile sites, subject to operator access.</div><div class="tile"><b>Spot a pattern</b>Proposed AI learns each site’s usual readings and looks for unusual changes across sites.</div><div class="tile"><b>Review</b>The vessel traffic team reviews a possible GPS issue and decides whether to warn ships.</div></div><p class="small">The pilot evaluates whether learned baselines improve on a simple rule.</p></template>
 <template id="demo"><h2 id="section-title">From three tower readings to one alert</h2><div class="demohead"><div class="controls"><button class="control primary" id="play">Play 14-second demo</button><button class="control" id="step">Step</button><button class="control" id="reset">Reset</button></div><p id="clock" class="small"></p></div><progress id="progress" max="14" value="0" aria-label="Replay progress"></progress><div class="tiles towergrid"><div class="tile tower"><b>Tower A</b><span class="indicator"></span></div><div class="tile tower"><b>Tower B</b><span class="indicator"></span></div><div class="tile tower"><b>Tower C</b><span class="indicator"></span></div></div><p class="status" id="alert" role="status"></p><p class="small">Simulated readings and an illustrative two-of-three rule. This demo shows how an alert works. Detection accuracy and warning lead time require a pilot.</p></template>
@@ -70,46 +75,51 @@ progress{width:100%;height:7px;accent-color:var(--accent);display:block;margin:1
 <template id="pilot"><h2 id="section-title">Measure earlier warning and false alarms</h2><div class="tiles"><div class="tile"><b>Earlier warning</b>Compare tower-based alert timestamps with the team’s existing warnings for the same events.</div><div class="tile"><b>False alarms</b>Review alerts as confirmed, ruled out, or unconfirmed. Agree on the criteria and targets before testing.</div><div class="tile"><b>Our ask</b>One Finnish port, one mobile operator, and Nokia’s help assessing telemetry access for a pilot.</div></div><p class="lede">Start by logging alerts for review before using them to warn ships.</p></template>
 <script>
 const byId=id=>document.getElementById(id);
-const dialog=byId("pitch"), body=byId("section-body"), buttons=[...document.querySelectorAll(".orb")];
+const panel=byId("pitch"), body=byId("section-body"), buttons=[...document.querySelectorAll(".orb")];
 const sections=buttons.map(button=>button.dataset.section);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-let active=0, stopDemo=()=>{}, openingAnimation;
-function showSection(index){
-  stopDemo();
-  stopDemo=()=>{};
-  active=index;
-  body.replaceChildren(byId(sections[index]).content.cloneNode(true));
-  byId("section-number").textContent=(index+1)+" / "+sections.length+" · "+buttons[index].querySelector(".orb-label").textContent;
-  byId("previous").disabled=index===0;
-  byId("next").disabled=index===sections.length-1;
-  dialog.scrollTop=0;
-  if(sections[index]==="demo") stopDemo=setupDemo();
+let active=-1, target=-1, transition=0, stopDemo=()=>{}, animation;
+function updateControls(){
+  byId("previous").disabled=target<0;
+  byId("start").disabled=target===sections.length-1;
+  byId("overview").disabled=target<0;
+  buttons.forEach((button,index)=>button.setAttribute("aria-expanded",String(index===active)));
+  byId("position").textContent=active<0?"Overview":(active+1)+" / "+sections.length+" · "+buttons[active].querySelector(".orb-label").textContent;
 }
-function openSection(index){
-  openingAnimation?.cancel();
-  buttons[index].scrollIntoView({block:"nearest",inline:"nearest"});
-  const platform=buttons[index].querySelector(".platform");
-  const origin=platform.getBoundingClientRect();
-  const accent=getComputedStyle(platform).backgroundColor;
-  showSection(index);
-  if(!dialog.open)dialog.showModal();
-  dialog.style.borderTopColor=accent;
-  const destination=dialog.getBoundingClientRect();
-  if(!reduced.matches){
-    const scaleX=origin.width/destination.width, scaleY=origin.height/destination.height;
-    const x=origin.left+origin.width/2-destination.left-destination.width/2;
-    const y=origin.top+origin.height/2-destination.top-destination.height/2;
-    openingAnimation=dialog.animate([
-      {transform:`translate(${x}px,${y}px) scale(${scaleX},${scaleY})`,borderRadius:"50%",backgroundColor:accent,opacity:.76},
-      {transform:"translate(0,0) scale(1)",borderRadius:"8px",backgroundColor:"#fff",opacity:1}
-    ],{duration:330,easing:"cubic-bezier(.15,.75,.22,1)"});
+async function openSection(index){
+  if(index===target)return;
+  target=index;
+  const revision=++transition;
+  animation?.cancel();
+  updateControls();
+  if(!panel.hidden){
+    stopDemo();
+    stopDemo=()=>{};
+    if(!reduced.matches){
+      animation=panel.animate([{transform:"scaleY(1)",opacity:1},{transform:"scaleY(.08)",opacity:0}],{duration:145,easing:"ease-in",fill:"forwards"});
+      await animation.finished.catch(()=>{});
+      if(revision!==transition)return;
+      animation.cancel();
+    }
   }
-  byId("overview").focus({preventScroll:true});
+  active=index;
+  panel.hidden=index<0;
+  if(index<0){
+    body.replaceChildren();
+    updateControls();
+    return;
+  }
+  body.replaceChildren(byId(sections[index]).content.cloneNode(true));
+  panel.scrollTop=0;
+  if(sections[index]==="demo")stopDemo=setupDemo();
+  if(!reduced.matches){
+    animation=panel.animate([{transform:"scaleY(.08)",opacity:0},{transform:"scaleY(1)",opacity:1}],{duration:245,easing:"cubic-bezier(.15,.75,.22,1)"});
+  }
+  updateControls();
 }
 function move(direction){
-  const next=active+direction;
-  if(next<0||next>=sections.length)return;
-  openSection(next);
+  const next=target+direction;
+  if(next>=-1&&next<sections.length)void openSection(next);
 }
 function setupDemo(){
   const play=byId("play"), towers=[...body.querySelectorAll(".tower")], alert=byId("alert");
@@ -150,25 +160,22 @@ function setupDemo(){
   render();
   return pause;
 }
-buttons.forEach((button,index)=>button.onclick=()=>openSection(index));
-byId("start").onclick=()=>openSection(0);
-byId("overview").onclick=()=>dialog.close();
+buttons.forEach((button,index)=>{
+  button.setAttribute("aria-controls","pitch");
+  button.onclick=()=>void openSection(index===target?-1:index);
+});
+byId("start").onclick=()=>move(1);
 byId("previous").onclick=()=>move(-1);
-byId("next").onclick=()=>move(1);
-dialog.addEventListener("close",()=>{openingAnimation?.cancel();stopDemo();buttons[active].focus();});
+byId("overview").onclick=()=>void openSection(-1);
 document.addEventListener("keydown",event=>{
   if(event.altKey || event.ctrlKey || event.metaKey)return;
-  if(event.key==="ArrowRight"){
+  if(event.key==="ArrowRight" || event.key==="ArrowLeft"){
     event.preventDefault();
-    if(dialog.open)move(1);
-    else openSection(0);
+    move(event.key==="ArrowRight"?1:-1);
   }
-  if(event.key==="ArrowLeft" && dialog.open){
-    event.preventDefault();
-    if(active===0)dialog.close();
-    else move(-1);
-  }
+  if(event.key==="Escape")void openSection(-1);
 });
+updateControls();
 </script>
 </body>
 </html>

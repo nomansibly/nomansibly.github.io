@@ -9,21 +9,27 @@
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--ink:#172e3b;--mute:#4d626a;--line:#d7e1df;--tint:#edf5f2;--bad:#a83d21;--ok:#196e5c}
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55}
-.hub{min-height:100vh;max-width:1120px;margin:auto;padding:clamp(35px,8vh,90px) clamp(20px,7vw,80px) 36px}
-.event{color:#196e5c;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
-h1{font:400 clamp(58px,10vw,112px)/.95 Georgia,serif;letter-spacing:-.07em;margin:0 0 19px}
-.tag{color:var(--ink);font-size:clamp(19px,2.4vw,27px);line-height:1.28;margin:0;max-width:34ch}
-.team{color:var(--mute);font-size:14px;margin:17px 0 24px}
-.discs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,4vw,44px);border-top:1px solid var(--line);padding-top:22px}
-.cell{display:flex;flex-direction:column;align-items:flex-start}
-.disc{width:clamp(65px,9vw,108px);height:auto;aspect-ratio:1;border-radius:50%;border:1px solid #aac2b9;background:var(--tint);cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
-.disc:hover{transform:translateY(-4px)}
-.disc.act{background:#d9eae3;border-color:var(--ok)}
-.disc svg{width:49%;height:49%;fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.disc text{fill:var(--ok);stroke:none;font:700 14px Arial,sans-serif}
-.nm{margin-top:11px;font-weight:700;font-size:clamp(14px,1.9vw,21px)}
-.cp{font-size:13px;color:var(--mute)}
-.begin{margin-top:24px;padding:8px 14px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:inherit;cursor:pointer}
+.hub{min-height:100vh;max-width:1480px;margin:auto;padding:clamp(25px,6vh,60px) clamp(18px,4vw,55px) 25px;text-align:center}
+.event{color:#53585a;font-size:13px;font-weight:600;margin:0 0 7px}
+h1{color:#333638;font:700 clamp(46px,6vw,78px)/1.04 Arial,Helvetica,sans-serif;letter-spacing:-.045em;margin:0 0 11px}
+.tag{color:#505457;font-size:clamp(17px,2.1vw,27px);line-height:1.3;margin:0 auto;max-width:47ch}
+.team{color:#555a5c;font-size:14px;margin:12px 0 0}
+.discs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(15px,4vw,56px);margin-top:clamp(25px,6vh,64px)}
+.cell{display:grid;grid-template-rows:auto auto 1fr;justify-items:center;min-width:0;--paint:#389e9f;--label:#247b7d}
+.cell:nth-child(2){--paint:#efab25;--label:#88590c}
+.cell:nth-child(3){--paint:#8ab343;--label:#4f7022}
+.cell:nth-child(4){--paint:#e85530;--label:#a83920}
+.disc{width:100%;border:0;border-radius:4px;background:transparent;cursor:pointer;display:grid;justify-items:center;gap:clamp(14px,3vh,28px);padding:0 0 4px;color:var(--label)}
+.disc svg{width:clamp(48px,8vw,108px);height:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.disc text{fill:currentColor;stroke:none;font:700 14px Arial,sans-serif}
+.plinth{position:relative;width:100%;max-width:300px;aspect-ratio:2.22;background:var(--paint);border-radius:50% / 32%;transition:transform .18s ease-out}
+.plinth::before,.plinth::after{content:"";position:absolute;inset:0 0 auto;height:56%;border-radius:50%;background:#e8e9e9}
+.plinth::after{inset:17% 22% auto;height:19%;background:#d2d4d4}
+.disc:hover .plinth,.disc.act .plinth{transform:translateY(-4px)}
+.nm{margin-top:clamp(8px,2vh,17px);font-weight:700;font-size:clamp(17px,2.1vw,29px);line-height:1.15;color:var(--label)}
+.cp{font-size:clamp(13px,1.35vw,18px);color:#54585b;line-height:1.35;margin-top:7px;max-width:23ch}
+.begin{margin-top:clamp(16px,3vh,30px);padding:7px 15px;border:1px solid #aaafb0;border-radius:4px;background:white;color:#363a3c;font:inherit;cursor:pointer}
+.begin:hover{background:#f4f4f4}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #sh{position:fixed;left:50%;bottom:0;z-index:20;width:min(900px,calc(100% - 20px));max-height:64vh;display:flex;flex-direction:column;background:#fff;border:1px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -14px 44px rgba(20,40,75,.2);padding-bottom:env(safe-area-inset-bottom,0px);
 transform:translate(-50%,110%);visibility:hidden;transition:transform .3s ease-in,visibility 0s .3s}
@@ -53,7 +59,7 @@ a{color:var(--ok)}
 .customer-grid h3{margin:0 0 5px;color:var(--ok);font-size:13px}
 .customer-grid p{margin:0}
 .pitch-line{padding:10px 13px;background:var(--tint);border-left:3px solid var(--ok)}
-@media (max-width:560px){.discs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}#sh{max-height:65vh}.customer-grid{grid-template-columns:1fr;gap:8px}.customer-grid>div{padding-top:5px}}
+@media (max-width:560px){.discs{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 22px}.disc{gap:9px}#sh{max-height:65vh}.customer-grid{grid-template-columns:1fr;gap:8px}.customer-grid>div{padding-top:5px}}
 
 @media (prefers-reduced-motion:reduce){#sh,#sh.on{transition-duration:.01s}.disc{transition:none}}
 </style>
@@ -90,7 +96,7 @@ var S=[
 {n:"Customers and pilot",cap:"Buyer, user and data partner",h:"One Finnish port is the first buyer.",b:'<div class="customer-grid"><div><h3>Who pays</h3><p>A Finnish port operator sponsors a paid pilot near its harbour.</p></div><div><h3>Who uses it</h3><p>The vessel traffic team reviews alerts and decides whether to warn incoming ships. Ships receive the warning.</p></div><div><h3>Who supplies the data</h3><p>A mobile network operator provides agreed GPS-quality readings from participating towers.</p></div></div><p class="pitch-line"><b>Business model:</b> A paid pilot, followed by a proposed annual subscription per port if it proves useful.</p><p><b>Pilot:</b> Compare alert timing with existing warnings. Record confirmed, ruled-out and unconfirmed alerts. Agree on acceptable false alarms with the pilot partners.</p><p><b>Our ask:</b> Nokia’s help assessing telemetry access and connecting us with one port and one mobile operator.</p>'}];
 var hub=document.getElementById("discs"),sh=document.getElementById("sh"),bd=document.getElementById("bd"),cur=-1,raf=null,demoTimer=null,t0=0,discs=[],lock=false;
 S.forEach(function(s,i){var c=document.createElement("div");c.className="cell";
- c.innerHTML='<button class="disc" aria-label="Open '+s.n+'">'+IC[i]+'</button><div class="nm">'+s.n+'</div><div class="cp">'+s.cap+'</div>';
+ c.innerHTML='<button class="disc" aria-label="Open '+s.n+'">'+IC[i]+'<span class="plinth" aria-hidden="true"></span></button><div class="nm">'+s.n+'</div><div class="cp">'+s.cap+'</div>';
  hub.appendChild(c);var b=c.firstChild;discs.push(b);b.addEventListener("click",function(){go(i)})});
 function put(i){var s=S[i];cur=i;stopDemo();
  bd.innerHTML='<h2>'+s.h+'</h2><div class="rule"></div>'+s.b;bd.scrollTop=0;

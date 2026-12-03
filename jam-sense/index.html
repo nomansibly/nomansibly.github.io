@@ -31,15 +31,22 @@ h1{color:#333638;font:700 clamp(46px,6vw,78px)/1.04 Arial,Helvetica,sans-serif;l
 .begin{margin-top:clamp(16px,3vh,30px);padding:7px 15px;border:1px solid #aaafb0;border-radius:4px;background:white;color:#363a3c;font:inherit;cursor:pointer}
 .begin:hover{background:#f4f4f4}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-#sh{position:fixed;left:50%;bottom:0;z-index:20;width:min(900px,calc(100% - 20px));max-height:64vh;display:flex;flex-direction:column;background:#fff;border:1px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -14px 44px rgba(20,40,75,.2);padding-bottom:env(safe-area-inset-bottom,0px);
-transform:translate(-50%,110%);visibility:hidden;transition:transform .3s ease-in,visibility 0s .3s}
-#sh.on{transform:translate(-50%,0);visibility:visible;transition:transform .55s cubic-bezier(.2,1.15,.3,1),visibility 0s}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+#sh{position:fixed;left:50%;top:50%;z-index:20;width:min(880px,94vw);max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid var(--ink);border-radius:34px;box-shadow:0 12px 50px #17394230;overflow:hidden;
+transform:translate(-50%,-50%) scale(.72);opacity:0;visibility:hidden;transition:transform .28s ease-in,opacity .22s ease-in,visibility 0s .28s}
+#sh.on{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible;transition:transform .46s cubic-bezier(.2,.82,.29,1),opacity .24s ease-out,visibility 0s}
+@media (min-width:760px) and (min-height:640px){
+ #sh{width:min(880px,94vw,89vh);width:min(880px,94vw,89dvh);max-height:none;aspect-ratio:1;border-radius:50%;padding:0}
+ #sh .bar,#sh #bd{width:74%;margin-inline:auto}
+ #sh #bd{max-height:59%;flex:0 1 auto;padding:10px 8px 14px}
+ #sh #bd h2{font-size:clamp(23px,3vw,37px)}
+ #sh .demo svg{max-height:clamp(115px,23vh,220px)}
+}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;flex-shrink:0;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
 .bar button{width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .bar button:hover{background:var(--ink);color:#fff}
 .bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pn{display:flex;gap:8px}
-#bd{overflow:auto;padding:14px 22px 22px}
+#bd{overflow:auto;overscroll-behavior:contain;min-height:0;padding:14px 22px 22px}
 #bd h2{font:400 clamp(25px,4vw,44px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0}
 .rule{width:36px;height:2px;background:var(--ink);margin:12px 0}
 #bd ul{margin:0 0 8px;padding-left:18px}
@@ -59,7 +66,7 @@ a{color:var(--ok)}
 .customer-grid h3{margin:0 0 5px;color:var(--ok);font-size:13px}
 .customer-grid p{margin:0}
 .pitch-line{padding:10px 13px;background:var(--tint);border-left:3px solid var(--ok)}
-@media (max-width:560px){.discs{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 22px}.disc{gap:9px}#sh{max-height:65vh}.customer-grid{grid-template-columns:1fr;gap:8px}.customer-grid>div{padding-top:5px}}
+@media (max-width:560px){.discs{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 22px}.disc{gap:9px}#sh{width:calc(100% - 24px);border-radius:28px}.customer-grid{grid-template-columns:1fr;gap:8px}.customer-grid>div{padding-top:5px}}
 
 @media (prefers-reduced-motion:reduce){#sh,#sh.on{transition-duration:.01s}.disc{transition:none}}
 </style>
@@ -75,7 +82,7 @@ a{color:var(--ok)}
 </main>
 <section id="sh" role="dialog" aria-label="Jam-Sense section" aria-hidden="true">
 <div class="bar">
-<button id="dn" aria-label="Pop down"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+<button id="dn" aria-label="Close section"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <span id="st"></span>
 <div class="pn"><button id="pv" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nx" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>

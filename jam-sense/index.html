@@ -1,181 +1,139 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>Jam-Sense | Savo Synergy</title>
 <style>
-:root{color-scheme:light;--ink:#202623;--muted:#505b55;--accent:#245d50;--line:#dce4df;--wash:#f6f8f6;--amber:#72501e}
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--ink:#172e3b;--mute:#4d626a;--line:#d7e1df;--tint:#edf5f2;--bad:#a83d21;--ok:#196e5c}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:clamp(16px,1.3vw,21px)/1.55 system-ui,sans-serif;min-height:100vh}
-main{max-width:1180px;margin:auto;padding:clamp(24px,4vw,56px) clamp(20px,5vw,70px)}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.kicker{color:var(--accent);font-size:.8rem;font-weight:650}
-h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
-h1{font-size:clamp(54px,7vw,88px);line-height:1;margin:14px 0 17px}
-p{margin:.5em 0}
-.subtitle{font-size:clamp(20px,2.4vw,30px);max-width:34ch;line-height:1.28}
-.team{color:var(--muted);margin:18px 0}
-.orbit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,3vw,42px);border-top:1px solid var(--line);margin-top:26px;padding-top:17px}
-.orb{background:transparent;border:0;display:grid;justify-items:center;gap:12px;padding:4px 0 8px;min-width:0;font-size:clamp(13px,1.5vw,20px);font-weight:620;text-align:center;border-radius:4px}
-.platform{width:clamp(43px,6vw,76px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #b7c9c0;border-radius:50%;background:#eef3f0;color:var(--accent);font-size:1.3em;font-weight:400;transition:background .18s,border-color .18s}
-.orb:hover .platform,.orb:focus-visible .platform{background:#e2ece6;border-color:var(--accent)}
-.overview-nav{margin-top:17px;display:flex;align-items:center;gap:8px}
-#position{margin-left:5px}
-#pitch{position:relative;margin:15px 0 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);transform-origin:center top;overflow-anchor:none;max-height:min(480px,48vh);overflow:auto}
-.frame{padding:clamp(15px,3vw,32px)}
- .demohead,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.demohead{justify-content:space-between}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55}
+.hub{min-height:100vh;max-width:1120px;margin:auto;padding:clamp(35px,8vh,90px) clamp(20px,7vw,80px) 36px}
+.event{color:#196e5c;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+h1{font:400 clamp(58px,10vw,112px)/.95 Georgia,serif;letter-spacing:-.07em;margin:0 0 19px}
+.tag{color:var(--ink);font-size:clamp(19px,2.4vw,27px);line-height:1.28;margin:0;max-width:34ch}
+.team{color:var(--mute);font-size:14px;margin:17px 0 24px}
+.discs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,4vw,44px);border-top:1px solid var(--line);padding-top:22px}
+.cell{display:flex;flex-direction:column;align-items:flex-start}
+.disc{width:clamp(65px,9vw,108px);height:auto;aspect-ratio:1;border-radius:50%;border:1px solid #aac2b9;background:var(--tint);cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.disc:hover{transform:translateY(-4px)}
+.disc.act{background:#d9eae3;border-color:var(--ok)}
+.disc svg{width:49%;height:49%;fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.disc text{fill:var(--ok);stroke:none;font:700 14px Arial,sans-serif}
+.nm{margin-top:11px;font-weight:700;font-size:clamp(14px,1.9vw,21px)}
+.cp{font-size:13px;color:var(--mute)}
+.begin{margin-top:24px;padding:8px 14px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#sh{position:fixed;left:50%;bottom:0;z-index:20;width:min(900px,calc(100% - 20px));max-height:64vh;display:flex;flex-direction:column;background:#fff;border:1px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -14px 44px rgba(20,40,75,.2);padding-bottom:env(safe-area-inset-bottom,0px);
+transform:translate(-50%,110%);visibility:hidden;transition:transform .3s ease-in,visibility 0s .3s}
+#sh.on{transform:translate(-50%,0);visibility:visible;transition:transform .55s cubic-bezier(.2,1.15,.3,1),visibility 0s}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.bar button{width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.bar button:hover{background:var(--ink);color:#fff}
+.bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pn{display:flex;gap:8px}
+#bd{overflow:auto;padding:14px 22px 22px}
+#bd h2{font:400 clamp(25px,4vw,44px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0}
+.rule{width:36px;height:2px;background:var(--ink);margin:12px 0}
+#bd ul{margin:0 0 8px;padding-left:18px}
+#bd li{margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.flow span{border:1px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:12px}
+.src{color:var(--mute);font-size:12px}
+.badge{display:inline-block;border:1px solid var(--bad);color:var(--bad);border-radius:3px;padding:0 7px;font-size:11px;font-weight:700;margin-bottom:6px}
+.demo svg{width:100%;max-width:520px;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+.dash{border-left:4px solid var(--ok);background:var(--tint);padding:6px 12px;margin:8px 0;max-width:520px}
+.dash.alert{border-left-color:var(--bad)}
+.dash b{display:block;font-size:14px}
+.dash span{color:var(--mute);font-size:12px}
+a{color:var(--ok)}
+.customer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:4px 0 17px}
+.customer-grid>div{border-top:2px solid #679184;padding-top:9px}
+.customer-grid h3{margin:0 0 5px;color:var(--ok);font-size:13px}
+.customer-grid p{margin:0}
+.pitch-line{padding:10px 13px;background:var(--tint);border-left:3px solid var(--ok)}
+@media (max-width:560px){.discs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}#sh{max-height:65vh}.customer-grid{grid-template-columns:1fr;gap:8px}.customer-grid>div{padding-top:5px}}
 
-.control{padding:5px 12px;border:1px solid #c1ccc5;border-radius:4px;background:white}
-.control:hover:not(:disabled){background:var(--wash);border-color:var(--accent)}
-.control.primary,#start{background:var(--accent);border-color:var(--accent);color:white}
-.control:disabled{opacity:.42;cursor:default}
-h2{font-size:clamp(29px,4vw,50px);line-height:1.07;margin:0 0 19px;max-width:22ch}
-.lede{color:var(--muted);max-width:60ch}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:12px 0}
-.tile{border-top:1px solid var(--line);padding:13px 0}
-.tile b{display:block;color:var(--accent);margin-bottom:5px}
-.small{font-size:.82rem;color:var(--muted)}
-a{color:var(--accent)}
-.demohead p{font-variant-numeric:tabular-nums}
-.tower .indicator{color:var(--accent)}.tower[data-state=degraded] .indicator{color:var(--amber)}
-.status{border-left:3px solid var(--accent);background:var(--wash);padding:9px 13px;min-height:3em}
-.status.alert{background:#fbf6eb;border-color:#a7772a;color:#563a16}
-progress{width:100%;height:7px;accent-color:var(--accent);display:block;margin:12px 0}
-@media(max-width:650px){.orbit{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;gap:12px}.tiles{grid-template-columns:1fr;gap:4px;margin:16px 0}.towergrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tower{font-size:.77rem}.overview-nav{margin-top:19px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){#sh,#sh.on{transition-duration:.01s}.disc{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<header><p class="kicker">Nokia Student Network Challenge</p><h1>Jam-Sense</h1><p class="subtitle">An early-warning concept for ships approaching port when GPS may be unreliable</p><p class="team">Savo Synergy · Sibly Noman and ASM Jubaer</p></header>
-<div class="orbit" aria-label="Pitch sections">
-<button class="orb" data-section="problem"><span class="platform" aria-hidden="true">⚓</span><span class="orb-label">Problem</span></button>
-<button class="orb" data-section="idea"><span class="platform" aria-hidden="true">⌁</span><span class="orb-label">Our idea</span></button>
-<button class="orb" data-section="demo"><span class="platform" aria-hidden="true">▷</span><span class="orb-label">Demo</span></button>
-<button class="orb" data-section="business"><span class="platform" aria-hidden="true">◎</span><span class="orb-label">Business</span></button>
-<button class="orb" data-section="pilot"><span class="platform" aria-hidden="true">✓</span><span class="orb-label">Pilot</span></button>
-</div>
-<div class="overview-nav" aria-label="Slide navigation">
-<button class="control" id="previous" aria-label="Previous section" disabled>←</button>
-<button class="control" id="start" aria-label="Next section">Next →</button>
-<button class="control" id="overview" disabled>Close</button>
-<span class="small" id="position" aria-live="polite">Overview</span>
-</div>
-<section id="pitch" aria-labelledby="section-title" hidden>
-<div class="frame" id="section-body"></div>
-</section>
+<main class="hub">
+<p class="event">Nokia Student Network Challenge</p>
+<h1>Jam-Sense</h1>
+<p class="tag">Early warning for ships approaching port when GPS may be unreliable.</p>
+<p class="team">Team Savo Synergy: Sibly Noman and ASM Jubaer</p>
+<div class="discs" id="discs"></div>
+<button class="begin" id="begin">Next →</button>
 </main>
-<template id="problem"><h2 id="section-title">Ships need time to double-check GPS</h2><p class="lede">A ship approaching port may encounter unreliable satellite navigation before its crew learns about the local problem.</p><div class="tiles"><div class="tile"><b>Ship</b>The crew needs to know when to cross-check its position.</div><div class="tile"><b>Vessel traffic team</b>The team needs a useful local signal to review alongside its existing warnings.</div><div class="tile"><b>Why Finland</b>Finland and 13 other countries raised maritime safety concerns about GNSS interference in January 2026.</div></div><p class="small"><a href="https://valtioneuvosto.fi/-/1410829/itameren-ja-pohjanmeren-rantavaltiot-gnss-hairinta-on-lisannyt-merenkulun-turvallisuusriskeja?languageId=en_US" target="_blank" rel="noopener">Finnish Ministry of Transport and Communications</a></p></template>
-<template id="idea"><h2 id="section-title">Give the port another source of warning</h2><div class="tiles"><div class="tile"><b>Observe</b>Use GPS-quality readings from participating mobile sites, subject to operator access.</div><div class="tile"><b>Spot a pattern</b>Proposed AI learns each site’s usual readings and looks for unusual changes across sites.</div><div class="tile"><b>Review</b>The vessel traffic team reviews a possible GPS issue and decides whether to warn ships.</div></div><p class="small">The pilot evaluates whether learned baselines improve on a simple rule.</p></template>
-<template id="demo"><h2 id="section-title">From three tower readings to one alert</h2><div class="demohead"><div class="controls"><button class="control primary" id="play">Play 14-second demo</button><button class="control" id="step">Step</button><button class="control" id="reset">Reset</button></div><p id="clock" class="small"></p></div><progress id="progress" max="14" value="0" aria-label="Replay progress"></progress><div class="tiles towergrid"><div class="tile tower"><b>Tower A</b><span class="indicator"></span></div><div class="tile tower"><b>Tower B</b><span class="indicator"></span></div><div class="tile tower"><b>Tower C</b><span class="indicator"></span></div></div><p class="status" id="alert" role="status"></p><p class="small">Simulated readings and an illustrative two-of-three rule. This demo shows how an alert works. Detection accuracy and warning lead time require a pilot.</p></template>
-<template id="business"><h2 id="section-title">Start with one Finnish port</h2><div class="tiles"><div class="tile"><b>Customer</b>A Finnish port sponsors a paid pilot. Its vessel traffic partners review the alerts.</div><div class="tile"><b>Delivery</b>A mobile operator provides agreed data. The pilot runs in a dashboard alongside existing records.</div><div class="tile"><b>Revenue</b>Test a per-port annual subscription after the pilot. Price depends on integration, data access, and support.</div></div><p class="small">Market estimate for the pilot proposal: eligible ports × validated annual price. Confirm both with buyers.</p></template>
-<template id="pilot"><h2 id="section-title">Measure earlier warning and false alarms</h2><div class="tiles"><div class="tile"><b>Earlier warning</b>Compare tower-based alert timestamps with the team’s existing warnings for the same events.</div><div class="tile"><b>False alarms</b>Review alerts as confirmed, ruled out, or unconfirmed. Agree on the criteria and targets before testing.</div><div class="tile"><b>Our ask</b>One Finnish port, one mobile operator, and Nokia’s help assessing telemetry access for a pilot.</div></div><p class="lede">Start by logging alerts for review before using them to warn ships.</p></template>
+<section id="sh" role="dialog" aria-label="Jam-Sense section" aria-hidden="true">
+<div class="bar">
+<button id="dn" aria-label="Pop down"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+<span id="st"></span>
+<div class="pn"><button id="pv" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nx" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+<div id="bd"></div>
+</section>
 <script>
-const byId=id=>document.getElementById(id);
-const panel=byId("pitch"), body=byId("section-body"), buttons=[...document.querySelectorAll(".orb")];
-const sections=buttons.map(button=>button.dataset.section);
-const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-let active=-1, target=-1, transition=0, stopDemo=()=>{}, animation;
-function updateControls(){
-  byId("previous").disabled=target<0;
-  byId("start").disabled=target===sections.length-1;
-  byId("overview").disabled=target<0;
-  buttons.forEach((button,index)=>button.setAttribute("aria-expanded",String(index===active)));
-  byId("position").textContent=active<0?"Overview":(active+1)+" / "+sections.length+" · "+buttons[active].querySelector(".orb-label").textContent;
-}
-async function openSection(index){
-  if(index===target)return;
-  target=index;
-  const revision=++transition;
-  animation?.cancel();
-  updateControls();
-  if(!panel.hidden){
-    stopDemo();
-    stopDemo=()=>{};
-    if(!reduced.matches){
-      animation=panel.animate([{transform:"scaleY(1)",opacity:1},{transform:"scaleY(.08)",opacity:0}],{duration:145,easing:"ease-in",fill:"forwards"});
-      await animation.finished.catch(()=>{});
-      if(revision!==transition)return;
-      animation.cancel();
-    }
-  }
-  active=index;
-  panel.hidden=index<0;
-  if(index<0){
-    body.replaceChildren();
-    updateControls();
-    return;
-  }
-  body.replaceChildren(byId(sections[index]).content.cloneNode(true));
-  panel.scrollTop=0;
-  if(sections[index]==="demo")stopDemo=setupDemo();
-  if(!reduced.matches){
-    animation=panel.animate([{transform:"scaleY(.08)",opacity:0},{transform:"scaleY(1)",opacity:1}],{duration:245,easing:"cubic-bezier(.15,.75,.22,1)"});
-  }
-  updateControls();
-}
-function move(direction){
-  const next=target+direction;
-  if(next>=-1&&next<sections.length)void openSection(next);
-}
-function setupDemo(){
-  const play=byId("play"), towers=[...body.querySelectorAll(".tower")], alert=byId("alert");
-  const stages=[0,4,8,14];
-  let seconds=0,timer=null;
-  function pause(){
-    clearInterval(timer);
-    timer=null;
-    play.textContent=seconds>=14?"Replay 14-second demo":seconds?"Resume demo":"Play 14-second demo";
-  }
-  function render(){
-    const affected=seconds>=8?2:seconds>=4?1:0;
-    for(const [index,tower] of towers.entries()){
-      const degraded=index<affected;
-      tower.dataset.state=degraded?"degraded":"normal";
-      tower.querySelector(".indicator").textContent=degraded?"GPS quality degraded":"GPS quality normal";
-    }
-    byId("progress").value=seconds;
-    byId("clock").textContent="T+"+seconds+" / 14 s";
-    const text=affected===2?"Possible GPS issue near port. Vessel traffic team reviews the alert.":affected===1?"One tower changed. The dashboard keeps watching.":"Normal readings across all three towers.";
-    if(alert.textContent!==text)alert.textContent=text;
-    alert.classList.toggle("alert",affected===2);
-    byId("step").disabled=seconds===14;
-  }
-  play.onclick=()=>{
-    if(timer){pause();return;}
-    if(seconds===14)seconds=0;
-    render();
-    play.textContent="Pause demo";
-    timer=setInterval(()=>{
-      seconds++;
-      render();
-      if(seconds===14)pause();
-    },1000);
-  };
-  byId("step").onclick=()=>{seconds=stages.find(stage=>stage>seconds)??14;pause();render();};
-  byId("reset").onclick=()=>{seconds=0;pause();render();};
-  render();
-  return pause;
-}
-buttons.forEach((button,index)=>{
-  button.setAttribute("aria-controls","pitch");
-  button.onclick=()=>void openSection(index===target?-1:index);
-});
-byId("start").onclick=()=>move(1);
-byId("previous").onclick=()=>move(-1);
-byId("overview").onclick=()=>void openSection(-1);
-document.addEventListener("keydown",event=>{
-  if(event.altKey || event.ctrlKey || event.metaKey)return;
-  if(event.key==="ArrowRight" || event.key==="ArrowLeft"){
-    event.preventDefault();
-    move(event.key==="ArrowRight"?1:-1);
-  }
-  if(event.key==="Escape")void openSection(-1);
-});
-updateControls();
+(function(){
+var IC=[
+'<svg viewBox="0 0 64 64"><text x="32" y="26" text-anchor="middle">GPS?</text><path d="M8 40q6-6 12 0t12 0 12 0 12 0"/><path d="M8 50q6-6 12 0t12 0 12 0 12 0"/></svg>',
+'<svg viewBox="0 0 64 64"><path d="M32 22L23 54M32 22l9 32M27 41h10"/><circle cx="32" cy="19" r="3"/><path d="M23 12q-6 7 0 14M41 12q6 7 0 14M17 6q-11 13 0 26M47 6q11 13 0 26"/></svg>',
+'<svg viewBox="0 0 64 64"><path d="M7 38h50l-8 12H15zM21 38V28h20v10M27 28V19h8v9"/><path d="M6 57q6-5 13 0t13 0 13 0 13 0"/></svg>',
+'<svg viewBox="0 0 64 64"><circle cx="32" cy="12" r="4.5"/><path d="M32 17v38M23 25h18M12 40q4 15 20 15t20-15M12 40l-5-5M52 40l5-5"/></svg>'];
+var demo='<div class="demo"><span class="badge">Simulated readings</span><svg viewBox="0 0 600 260" role="img" aria-label="Animated demo: a ship approaches a port while three towers report GPS quality"><rect width="600" height="260" fill="#e3edf7"/><polygon points="390,0 600,0 600,260 405,260 430,190 420,120 440,60" fill="#ece8dd"/><circle id="dz" cx="330" cy="120" r="0" fill="#c2410c" fill-opacity=".1" stroke="#c2410c" stroke-dasharray="5 4"/><rect x="505" y="138" width="22" height="14" fill="#14284b"/><text x="516" y="172" text-anchor="middle" font-size="13" fill="#14284b">Port</text><g id="dt0"></g><g id="dt1"></g><g id="dt2"></g><polygon id="dship" points="-14,-6 10,-6 17,0 10,6 -14,6" fill="#14284b"/></svg><div class="dash" id="dd"><span>Port dashboard, vessel traffic team</span><b id="db">All clear</b><span id="dm">Towers report normal GPS quality.</span></div><p class="src">This shows how an alert works. Whether real tower data can warn earlier than existing sources without too many false alarms is what a pilot would test.</p></div>';
+var S=[
+{n:"Problem",cap:"GPS trouble near port",h:"Ships need time to double-check GPS.",b:'<p>GPS can become unreliable as a ship approaches a harbour. A local warning gives the crew more time to check its position against radar and other navigation tools.</p><p>In January 2026, Finland and 13 other countries raised concerns about how satellite navigation interference affects maritime safety.</p><p class="src"><a href="https://valtioneuvosto.fi/-/1410829/itameren-ja-pohjanmeren-rantavaltiot-gnss-hairinta-on-lisannyt-merenkulun-turvallisuusriskeja?languageId=en_US" target="_blank" rel="noopener">Finnish Ministry of Transport and Communications</a></p>'},
+{n:"Idea",cap:"An extra check for the port",h:"Give vessel traffic teams another clue.",b:'<div class="flow"><span>Participating towers report GPS quality</span><span>Jam-Sense flags an unusual pattern</span><span>Vessel traffic team reviews</span></div><p>The proposed AI would learn what is normal at each tower and look for changes across several sites. The pilot would test whether real readings provide an earlier useful alert and how often the system gets it wrong.</p>'},
+{n:"How it works",cap:"Watch the alert appear",h:"Three towers, one ship, one alert.",b:demo},
+{n:"Customers and pilot",cap:"Buyer, user and data partner",h:"One Finnish port is the first buyer.",b:'<div class="customer-grid"><div><h3>Who pays</h3><p>A Finnish port operator sponsors a paid pilot near its harbour.</p></div><div><h3>Who uses it</h3><p>The vessel traffic team reviews alerts and decides whether to warn incoming ships. Ships receive the warning.</p></div><div><h3>Who supplies the data</h3><p>A mobile network operator provides agreed GPS-quality readings from participating towers.</p></div></div><p class="pitch-line"><b>Business model:</b> A paid pilot, followed by a proposed annual subscription per port if it proves useful.</p><p><b>Pilot:</b> Compare alert timing with existing warnings. Record confirmed, ruled-out and unconfirmed alerts. Agree on acceptable false alarms with the pilot partners.</p><p><b>Our ask:</b> Nokia’s help assessing telemetry access and connecting us with one port and one mobile operator.</p>'}];
+var hub=document.getElementById("discs"),sh=document.getElementById("sh"),bd=document.getElementById("bd"),cur=-1,raf=null,demoTimer=null,t0=0,discs=[],lock=false;
+S.forEach(function(s,i){var c=document.createElement("div");c.className="cell";
+ c.innerHTML='<button class="disc" aria-label="Open '+s.n+'">'+IC[i]+'</button><div class="nm">'+s.n+'</div><div class="cp">'+s.cap+'</div>';
+ hub.appendChild(c);var b=c.firstChild;discs.push(b);b.addEventListener("click",function(){go(i)})});
+function put(i){var s=S[i];cur=i;stopDemo();
+ bd.innerHTML='<h2>'+s.h+'</h2><div class="rule"></div>'+s.b;bd.scrollTop=0;
+ document.getElementById("st").textContent=(i+1)+" of 4: "+s.n;
+ document.getElementById("pv").style.visibility=i?"visible":"hidden";
+ document.getElementById("nx").style.visibility=i<3?"visible":"hidden";
+ discs.forEach(function(d,k){d.classList.toggle("act",k===i)})}
+function up(){sh.classList.add("on");sh.setAttribute("aria-hidden","false");
+ demoTimer=setTimeout(function(){if(cur===2&&sh.classList.contains("on"))startDemo()},450)}
+function down(cb){stopDemo();sh.classList.remove("on");sh.setAttribute("aria-hidden","true");
+ discs.forEach(function(d){d.classList.remove("act")});
+ setTimeout(function(){lock=false;if(cb)cb()},330)}
+function go(i){
+ if(lock||i<0||i>3)return;lock=true;
+ if(cur===i&&sh.classList.contains("on")){down(function(){cur=-1});return}
+ if(sh.classList.contains("on")){down(function(){lock=true;put(i);up();setTimeout(function(){lock=false},560)})}
+ else{put(i);up();setTimeout(function(){lock=false},560)}}
+document.getElementById("begin").onclick=function(){if(cur<S.length-1)go(cur+1)};
+document.getElementById("dn").onclick=function(){if(!lock&&cur>=0){lock=true;down(function(){cur=-1})}};
+document.getElementById("pv").onclick=function(){go(cur-1)};
+document.getElementById("nx").onclick=function(){go(cur+1)};
+addEventListener("keydown",function(e){if(cur<0||!sh.classList.contains("on")){if(e.key==="ArrowRight")go(0);return;}
+ if(e.key==="Escape"||e.key==="ArrowDown"){if(!lock){lock=true;down(function(){cur=-1})}}
+ if(e.key==="ArrowRight")go(cur+1);
+ if(e.key==="ArrowLeft")go(cur-1)});
+var TW=[{x:455,y:55,th:.30},{x:450,y:215,th:.50},{x:500,y:120,th:.70}];
+function cl(a){return Math.max(0,Math.min(1,a))}
+function startDemo(){stopDemo();if(!document.getElementById("dt0"))return;
+ for(var i=0;i<3;i++)document.getElementById("dt"+i).innerHTML='<circle id="tc'+i+'" cx="'+TW[i].x+'" cy="'+TW[i].y+'" r="9" fill="#15803d"/><text x="'+(TW[i].x-14)+'" y="'+(TW[i].y-14)+'" text-anchor="end" font-size="12" font-weight="700" fill="#14284b">Tower '+(i+1)+'</text><text id="tq'+i+'" x="'+(TW[i].x-14)+'" y="'+(TW[i].y+20)+'" text-anchor="end" font-size="11" fill="#14284b"></text>';
+ t0=0;function frame(ts){if(!t0)t0=ts;upd(Math.min(1,((ts-t0)%9000)/7000));raf=requestAnimationFrame(frame)}raf=requestAnimationFrame(frame)}
+function stopDemo(){clearTimeout(demoTimer);demoTimer=null;if(raf!==null){cancelAnimationFrame(raf);raf=null}}
+function upd(t){
+ var d=document.getElementById("dship");if(!d)return;
+ var x=40+440*t,y=225-75*t,bad=0;
+ d.setAttribute("transform","translate("+x+","+y+") rotate(-9)");
+ document.getElementById("dz").setAttribute("r",Math.round(115*cl((t-.2)/.5)));
+ for(var i=0;i<3;i++){var v=Math.round(95-70*cl((t-TW[i].th)/.12)),b=v<60;if(b)bad++;
+  document.getElementById("tc"+i).setAttribute("fill",b?"#c2410c":"#15803d");
+  document.getElementById("tq"+i).textContent="GPS quality "+v+"%"}
+ var a=bad>=2;document.getElementById("dd").className="dash"+(a?" alert":"");
+ document.getElementById("db").textContent=a?"Possible GPS interference near the approach":"All clear";
+ document.getElementById("dm").textContent=a?bad+" of 3 towers report degraded GPS quality. Vessel traffic team reviews the alert.":(bad?bad+" of 3 towers report trouble. Watching.":"Towers report normal GPS quality.")}
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriageLink | Storm replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1921;color:#ebf4f4;font:16px/1.5 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:36px 22px}
+header{border-bottom:1px solid #37525a;padding-bottom:24px}h1{font-size:clamp(50px,9vw,92px);letter-spacing:-.07em;margin:0;line-height:1.04}h2{font-size:24px;margin:0 0 8px}p{margin:8px 0}.muted{color:#b4c8cb}.accent{color:#84f1d0}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 16px}button,select{background:#1b333b;color:inherit;border:1px solid #58737a;border-radius:8px;padding:8px 12px;font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}#play{background:#84f1d0;color:#09241e;font-weight:700}button:focus-visible,select:focus-visible{outline:2px solid #84f1d0;outline-offset:3px}
+#clock{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}article{padding:20px;border-radius:12px;background:#152830;border:1px solid #38575f}.reading{font-size:36px;font-weight:750;color:#84f1d0;line-height:1.1;margin:14px 0 4px}ul{padding:0;list-style:none}li{padding:9px 0;border-top:1px solid #38575f;display:flex;justify-content:space-between;gap:12px}li span:last-child{text-align:right;font-size:14px;color:#c5d6d9}.review{min-height:42px}footer{margin-top:22px;border-top:1px solid #37525a;padding-top:12px}@media(max-width:680px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<header><p class="eyebrow accent">Civilian substation simulator</p><h1>TriageLink</h1><p class="muted">Compare how fast a suspected transformer cooling fault reaches the control room during a storm.</p></header>
+<div class="controls"><label for="scenario">Connection</label><select id="scenario"><option value="congested">Congested</option><option value="outage">Temporary outage</option></select><button id="play">Play storm replay</button><button id="step">Step +1 s</button><button id="reset">Reset</button><strong id="clock"></strong></div>
+<p id="network" class="muted"></p>
+<div class="grid">
+<article id="baseline"><h2>Arrival order</h2><p class="muted">Each report travels with its evidence in capture order.</p><div class="reading"></div><p class="muted">Time to first actionable alert</p><ul></ul><button class="review" disabled>Acknowledge fault alert</button><p class="status muted"></p></article>
+<article id="triage"><h2>Urgency first</h2><p class="muted">Compact summaries arrive first. Source evidence stays queued.</p><div class="reading"></div><p class="muted">Time to first actionable alert</p><ul></ul><button class="review" disabled>Acknowledge fault alert</button><p class="status muted"></p></article>
+</div>
+<p id="result" class="accent" aria-live="polite"></p>
+<footer class="muted">Synthetic alerts and link speeds. The prototype uses fixed urgency and confidence scores. Nokia network priority is a proposed pilot integration.</footer>
+</main>
+<script id="engine">
+function simulate(mode, scenario) {
+  const events = [
+    {id:"status", name:"Routine status update", summary:3, evidence:27, urgency:1, confidence:.95},
+    {id:"weather", name:"Weather advisory", summary:4, evidence:20, urgency:2, confidence:.82},
+    {id:"fault", name:"Suspected cooling fault", summary:5, evidence:19, urgency:3, confidence:.86}
+  ];
+  const ranked = [...events].sort((a,b) => b.urgency*b.confidence - a.urgency*a.confidence);
+  const packet = (event, kind, size) => ({id:event.id,kind,remaining:size});
+  const queue = mode === "triage"
+    ? [...ranked.map(e=>packet(e,"summary",e.summary)),...ranked.map(e=>packet(e,"evidence",e.evidence))]
+    : events.map(e=>packet(e,"complete",e.summary+e.evidence));
+  const delivered = Object.fromEntries(events.map(e=>[e.id,{summary:null,evidence:null}]));
+  const frames = [];
+  for (let second=0; second<=40; second++) {
+    const rate = scenario === "outage" && second<=6 ? 0 : second<=12 ? 2 : 8;
+    let budget = second === 0 ? 0 : rate;
+    while(budget>0 && queue.length) {
+      const current=queue[0], sent=Math.min(budget,current.remaining);
+      current.remaining-=sent;
+      budget-=sent;
+      if(current.remaining===0) {
+        const times=delivered[current.id];
+        if(current.kind!=="evidence") times.summary=second;
+        if(current.kind!=="summary") times.evidence=second;
+        queue.shift();
+      }
+    }
+    frames.push({second,rate,events:events.map(event=>({...event,...{
+      summaryAt:delivered[event.id].summary,evidenceAt:delivered[event.id].evidence
+    }}))});
+  }
+  return frames;
+}
+</script>
+<script>
+const byId=id=>document.getElementById(id);
+const scenario=byId("scenario"), play=byId("play");
+let frames, tick, timer, acknowledged;
+function pause(){
+  clearInterval(timer);
+  timer=null;
+  play.textContent="Play storm replay";
+}
+function reset(){
+  pause();
+  tick=0;
+  acknowledged={baseline:false,triage:false};
+  frames={baseline:simulate("baseline",scenario.value),triage:simulate("triage",scenario.value)};
+  render();
+}
+function render(){
+  const {rate}=frames.baseline[tick];
+  byId("clock").textContent="T+"+tick+" s";
+  byId("network").textContent=rate===0 ? "Shared connection: offline. Reports remain queued." : "Shared connection: "+rate+" kB/s";
+  const faultTimes={};
+  for(const [mode,series] of Object.entries(frames)){
+    const card=byId(mode), {events}=series[tick];
+    const fault=events.find(event=>event.id==="fault");
+    faultTimes[mode]=fault.summaryAt;
+    card.querySelector(".reading").textContent=fault.summaryAt===null?"Pending":fault.summaryAt+" s";
+    card.querySelector("ul").replaceChildren(...events.map(event=>{
+      const li=document.createElement("li"), name=document.createElement("span"), state=document.createElement("span");
+      name.textContent=event.name;
+      state.textContent=event.evidenceAt!==null?"Full evidence received":event.summaryAt!==null?"Summary received · evidence queued":"Queued";
+      li.append(name,state);
+      return li;
+    }));
+    card.querySelector("button").disabled=fault.summaryAt===null||acknowledged[mode];
+    card.querySelector(".status").textContent=acknowledged[mode]?"Acknowledged by operator.":fault.summaryAt===null?"":"Suspected fault · simulated confidence "+Math.round(fault.confidence*100)+"%";
+  }
+  const {baseline,triage}=faultTimes;
+  byId("result").textContent=baseline===null||triage===null?"":(baseline-triage)+" simulated seconds earlier with urgency-first delivery.";
+}
+function advance(){
+  tick=Math.min(tick+1,frames.baseline.length-1);
+  render();
+  if(tick===frames.baseline.length-1) pause();
+}
+play.onclick=()=>{
+  if(timer){pause();return;}
+  if(tick===frames.baseline.length-1) reset();
+  play.textContent="Pause replay";
+  timer=setInterval(advance,420);
+};
+byId("step").onclick=()=>{pause();advance();};
+byId("reset").onclick=reset;
+scenario.onchange=reset;
+for(const mode of ["baseline","triage"]){
+  byId(mode).querySelector("button").onclick=()=>{acknowledged[mode]=true;render();};
+}
+reset();
+</script>
+</html>

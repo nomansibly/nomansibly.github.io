@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jam-Sense | Savo Synergy</title>
+<style>
+:root{color-scheme:dark;--bg:#081424;--panel:#10233b;--ink:#f4f8ff;--muted:#b6c8dc;--mint:#77f2d5;--line:#365777;--amber:#ffd48a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 48%,#142b47,var(--bg) 67%);color:var(--ink);font:clamp(16px,1.35vw,22px)/1.5 system-ui,sans-serif;min-height:100vh}main{max-width:1450px;margin:auto;padding:clamp(24px,5vw,78px)}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--amber);outline-offset:5px}.kicker{color:var(--mint);letter-spacing:.11em;text-transform:uppercase;font-size:.73rem;font-weight:700}h1{font-size:clamp(65px,12vw,160px);letter-spacing:-.08em;line-height:.98;margin:.2em 0}p{margin:.5em 0}.subtitle{font-size:clamp(20px,3vw,38px);max-width:27ch;line-height:1.24}.team{color:var(--muted);margin:1.3em 0 2em}.orbit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(9px,2vw,30px);max-width:1130px}.orb{aspect-ratio:1;border-radius:50%;border:1px solid #5b86a0;background:radial-gradient(circle at 34% 26%,#264764,#12263f 70%);display:grid;place-content:center;gap:3px;text-align:center;padding:6px;min-width:0;font-size:clamp(12px,1.6vw,23px);font-weight:680;transition:transform .23s,border-color .23s}.orb:hover,.orb:focus-visible{transform:translateY(-5px);border-color:var(--mint)}.orb span{color:var(--mint);font-size:clamp(16px,3vw,34px);line-height:1.1}.orb[data-section=demo]{background:radial-gradient(circle at 35% 25%,#225a61,#153044 73%);border-color:#68cbb7}.hint{margin-top:24px;color:var(--muted);font-size:.82rem}dialog{margin:auto;border:1px solid var(--line);border-radius:24px;background:var(--panel);color:var(--ink);width:min(1160px,94vw);max-height:92dvh;padding:0;box-shadow:0 20px 70px #0008}dialog::backdrop{background:#030b17c7}.frame{padding:clamp(17px,4vw,48px)}nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.controls{display:flex;gap:8px;flex-wrap:wrap}.control{padding:6px 12px;border:1px solid #577896;border-radius:9px;background:#1a3351}.primary{background:var(--mint);color:#08241f;border-color:var(--mint);font-weight:750}.control:disabled{opacity:.5;cursor:default}h2{font-size:clamp(31px,5vw,65px);line-height:1.08;letter-spacing:-.052em;margin:.2em 0 .4em;max-width:21ch}.lede{color:var(--muted);max-width:62ch}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}.tile{border:1px solid var(--line);background:#152d48;border-radius:14px;padding:14px}.tile b{display:block;color:var(--mint);margin-bottom:5px}.small{font-size:.8rem;color:var(--muted)}a{color:var(--mint)}.demohead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.demohead p{font-variant-numeric:tabular-nums}.tower .indicator{color:var(--mint)}.tower[data-state=degraded] .indicator{color:var(--amber)}.status{border:1px solid #4d7b85;background:#122e3d;padding:12px 16px;border-radius:12px;min-height:3em}.status.alert{background:#493f2a;border-color:#c49c51;color:#ffe1a3}progress{width:100%;height:8px;accent-color:var(--mint);display:block;margin:10px 0}footer{margin-top:20px}@media(max-width:650px){.orbit{grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px}.tiles{grid-template-columns:1fr}.towergrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tower{padding:7px;font-size:.75rem}.frame{padding:18px}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="kicker">Nokia Student Network Challenge · Savo Synergy</p><h1>Jam-Sense</h1><p class="subtitle">An early-warning concept for ships approaching port when GPS may be unreliable</p><p class="team">Sibly Noman · ASM Jubaer</p></header>
+<div class="orbit" aria-label="Pitch sections">
+<button class="orb" data-section="problem"><span aria-hidden="true">01</span>Problem</button>
+<button class="orb" data-section="idea"><span aria-hidden="true">02</span>Our idea</button>
+<button class="orb" data-section="demo"><span aria-hidden="true">▶</span>Demo</button>
+<button class="orb" data-section="business"><span aria-hidden="true">04</span>Business</button>
+<button class="orb" data-section="pilot"><span aria-hidden="true">05</span>Pilot</button>
+</div>
+<p class="hint">Click a circle to zoom in. Use ← and → to move through the pitch, or Esc to return here.</p>
+</main>
+<dialog id="pitch" aria-labelledby="section-title">
+<div class="frame"><nav aria-label="Slide navigation"><span class="kicker" id="section-number"></span><div class="controls"><button class="control" id="previous" aria-label="Previous section">←</button><button class="control" id="next" aria-label="Next section">→</button><button class="control" id="overview">Overview</button></div></nav><div id="section-body"></div></div>
+</dialog>
+<template id="problem"><h2 id="section-title">Ships need time to double-check GPS</h2><p class="lede">A ship approaching port may encounter unreliable satellite navigation before its crew learns about the local problem.</p><div class="tiles"><div class="tile"><b>Ship</b>The crew needs to know when to cross-check its position.</div><div class="tile"><b>Vessel traffic team</b>The team needs a useful local signal to review alongside its existing warnings.</div><div class="tile"><b>Why Finland</b>Finland and 13 other countries raised maritime safety concerns about GNSS interference in January 2026.</div></div><p class="small"><a href="https://valtioneuvosto.fi/-/1410829/itameren-ja-pohjanmeren-rantavaltiot-gnss-hairinta-on-lisannyt-merenkulun-turvallisuusriskeja?languageId=en_US" target="_blank" rel="noopener">Finnish Ministry of Transport and Communications</a></p></template>
+<template id="idea"><h2 id="section-title">Give the port another source of warning</h2><div class="tiles"><div class="tile"><b>Observe</b>Use GPS-quality readings from participating mobile sites, subject to operator access.</div><div class="tile"><b>Spot a pattern</b>Proposed AI learns each site’s usual readings and looks for unusual changes across sites.</div><div class="tile"><b>Review</b>The vessel traffic team reviews a possible GPS issue and decides whether to warn ships.</div></div><p class="small">The pilot evaluates whether learned baselines improve on a simple rule.</p></template>
+<template id="demo"><h2 id="section-title">From three tower readings to one alert</h2><div class="demohead"><div class="controls"><button class="control primary" id="play">Play 14-second demo</button><button class="control" id="step">Step</button><button class="control" id="reset">Reset</button></div><p id="clock" class="small"></p></div><progress id="progress" max="14" value="0" aria-label="Replay progress"></progress><div class="tiles towergrid"><div class="tile tower"><b>Tower A</b><span class="indicator"></span></div><div class="tile tower"><b>Tower B</b><span class="indicator"></span></div><div class="tile tower"><b>Tower C</b><span class="indicator"></span></div></div><p class="status" id="alert" role="status"></p><p class="small">Simulated readings and an illustrative two-of-three rule. This demo shows how an alert works. Detection accuracy and warning lead time require a pilot.</p></template>
+<template id="business"><h2 id="section-title">Start with one Finnish port</h2><div class="tiles"><div class="tile"><b>Customer</b>A Finnish port sponsors a paid pilot. Its vessel traffic partners review the alerts.</div><div class="tile"><b>Delivery</b>A mobile operator provides agreed data. The pilot runs in a dashboard alongside existing records.</div><div class="tile"><b>Revenue</b>Test a per-port annual subscription after the pilot. Price depends on integration, data access, and support.</div></div><p class="small">Market estimate for the pilot proposal: eligible ports × validated annual price. Confirm both with buyers.</p></template>
+<template id="pilot"><h2 id="section-title">Measure earlier warning and false alarms</h2><div class="tiles"><div class="tile"><b>Earlier warning</b>Compare tower-based alert timestamps with the team’s existing warnings for the same events.</div><div class="tile"><b>False alarms</b>Review alerts as confirmed, ruled out, or unconfirmed. Agree on the criteria and targets before testing.</div><div class="tile"><b>Our ask</b>One Finnish port, one mobile operator, and Nokia’s help assessing telemetry access for a pilot.</div></div><p class="lede">Start by logging alerts for review before using them to warn ships.</p></template>
+<script>
+const byId=id=>document.getElementById(id);
+const dialog=byId("pitch"), body=byId("section-body"), buttons=[...document.querySelectorAll(".orb")];
+const sections=buttons.map(button=>button.dataset.section);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+let active=0, stopDemo=()=>{}, openingAnimation;
+function showSection(index){
+  stopDemo();
+  stopDemo=()=>{};
+  active=index;
+  body.replaceChildren(byId(sections[index]).content.cloneNode(true));
+  byId("section-number").textContent=(index+1)+" / "+sections.length+" · "+buttons[index].lastChild.textContent.trim();
+  byId("previous").disabled=index===0;
+  byId("next").disabled=index===sections.length-1;
+  dialog.scrollTop=0;
+  if(sections[index]==="demo") stopDemo=setupDemo();
+}
+function openSection(index){
+  const origin=buttons[index].getBoundingClientRect();
+  showSection(index);
+  dialog.showModal();
+  const destination=dialog.getBoundingClientRect();
+  if(!reduced.matches){
+    const scale=Math.min(origin.width/destination.width,origin.height/destination.height);
+    const x=origin.left+origin.width/2-destination.left-destination.width/2;
+    const y=origin.top+origin.height/2-destination.top-destination.height/2;
+    openingAnimation=dialog.animate([
+      {transform:`translate(${x}px,${y}px) scale(${scale})`,borderRadius:"50%",opacity:.45},
+      {transform:"translate(0,0) scale(1)",borderRadius:"24px",opacity:1}
+    ],{duration:480,easing:"cubic-bezier(.15,.75,.22,1)"});
+  }
+  byId("overview").focus({preventScroll:true});
+}
+function move(direction){
+  const next=active+direction;
+  if(next<0||next>=sections.length)return;
+  showSection(next);
+  if(!reduced.matches) body.animate([{transform:"scale(.97)",opacity:.4},{transform:"scale(1)",opacity:1}],{duration:210,easing:"ease-out"});
+  if(document.activeElement.disabled)byId("overview").focus();
+}
+function setupDemo(){
+  const play=byId("play"), towers=[...body.querySelectorAll(".tower")], alert=byId("alert");
+  const stages=[0,4,8,14];
+  let seconds=0,timer=null;
+  function pause(){
+    clearInterval(timer);
+    timer=null;
+    play.textContent=seconds>=14?"Replay 14-second demo":seconds?"Resume demo":"Play 14-second demo";
+  }
+  function render(){
+    const affected=seconds>=8?2:seconds>=4?1:0;
+    for(const [index,tower] of towers.entries()){
+      const degraded=index<affected;
+      tower.dataset.state=degraded?"degraded":"normal";
+      tower.querySelector(".indicator").textContent=degraded?"GPS quality degraded":"GPS quality normal";
+    }
+    byId("progress").value=seconds;
+    byId("clock").textContent="T+"+seconds+" / 14 s";
+    const text=affected===2?"Possible GPS issue near port. Vessel traffic team reviews the alert.":affected===1?"One tower changed. The dashboard keeps watching.":"Normal readings across all three towers.";
+    if(alert.textContent!==text)alert.textContent=text;
+    alert.classList.toggle("alert",affected===2);
+    byId("step").disabled=seconds===14;
+  }
+  play.onclick=()=>{
+    if(timer){pause();return;}
+    if(seconds===14)seconds=0;
+    render();
+    play.textContent="Pause demo";
+    timer=setInterval(()=>{
+      seconds++;
+      render();
+      if(seconds===14)pause();
+    },1000);
+  };
+  byId("step").onclick=()=>{seconds=stages.find(stage=>stage>seconds)??14;pause();render();};
+  byId("reset").onclick=()=>{seconds=0;pause();render();};
+  render();
+  return pause;
+}
+buttons.forEach((button,index)=>button.onclick=()=>openSection(index));
+byId("overview").onclick=()=>dialog.close();
+byId("previous").onclick=()=>move(-1);
+byId("next").onclick=()=>move(1);
+dialog.addEventListener("close",()=>{openingAnimation?.cancel();stopDemo();buttons[active].focus();});
+document.addEventListener("keydown",event=>{
+  if(!dialog.open || event.altKey || event.ctrlKey || event.metaKey)return;
+  if(event.key==="ArrowLeft")move(-1);
+  if(event.key==="ArrowRight")move(1);
+});
+</script>
+</body>
+</html>

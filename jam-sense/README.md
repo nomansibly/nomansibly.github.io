@@ -2,7 +2,7 @@
 
 Savo Synergy · Sibly Noman and ASM Jubaer
 
-Interactive five-minute pitch for the Nokia Student Network Challenge. Download and open index.html in a browser. The presentation and embedded demo work offline. Click Next or press the right arrow from the overview. Each section zooms in from its own colored platform. You can also click a platform directly. Press Escape to return. The Demo section has a 14-second playback and manual steps.
+Interactive five-minute pitch for the Nokia Student Network Challenge. Download and open index.html in a browser. The presentation and embedded demo work offline. Click Next or press the right arrow. The overview stays visible while one white panel opens below the circles. Each arrow closes the current panel, then opens the next. Click a circle to jump directly or press Escape to close. The Demo section has a 14-second playback and manual steps.
 
 ## Run of show
 

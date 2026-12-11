@@ -2,7 +2,7 @@
 
 [Open the portfolio](https://nomansibly.github.io/) · [GitHub](https://github.com/nomansibly) · [LinkedIn](https://www.linkedin.com/in/nomansibly/)
 
-Portfolio of Sibly Noman, B.Eng. Mechanical Engineering student at Savonia UAS, Kuopio (graduating 2027), applying for summer 2027 trainee and intern roles in mechanical design, CFD/thermal engineering and aerospace systems. Based in Kuopio; able to relocate to Espoo/Helsinki for summer 2027. English fluent, Finnish basic.
+General portfolio of Sibly Noman, B.Eng. Mechanical Engineering student at Savonia University of Applied Sciences in Kuopio, Finland (graduating 2027). Work in mechanical systems, CFD and thermal engineering, aerospace and CubeSat antenna research, and engineering data. English fluent, Finnish basic.
 
 ## Website
 

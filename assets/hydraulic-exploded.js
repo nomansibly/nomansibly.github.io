@@ -47,12 +47,12 @@ const mats = {
   steel: new THREE.MeshStandardMaterial({color:0x8896a3,metalness:.76,roughness:.25}),
   bearing: new THREE.MeshStandardMaterial({color:0x53616a,metalness:.55,roughness:.37}),
   gear: new THREE.MeshStandardMaterial({color:0xd1d7dc,metalness:.82,roughness:.26}),
-  brass: new THREE.MeshStandardMaterial({color:0xc9a26a,metalness:.72,roughness:.27}),
+  brass: new THREE.MeshStandardMaterial({color:0x8a94a0,metalness:.72,roughness:.27}),
   body: new THREE.MeshStandardMaterial({color:0x203241,metalness:.27,roughness:.56}),
   acrylic: new THREE.MeshPhysicalMaterial({color:0x7bc0d2,metalness:0,roughness:.11,transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false}),
   edge: new THREE.MeshStandardMaterial({color:0x8cb4c3,metalness:.65,roughness:.3}),
-  accent: new THREE.MeshStandardMaterial({color:0xff728f,metalness:.32,roughness:.42}),
-  sensor: new THREE.MeshStandardMaterial({color:0x58c6c9,metalness:.34,roughness:.4})
+  accent: new THREE.MeshStandardMaterial({color:0x0b4f7c,metalness:.32,roughness:.42}),
+  sensor: new THREE.MeshStandardMaterial({color:0x5b7d99,metalness:.34,roughness:.4})
 };
 function addPart(id) {
   const group = new THREE.Group();
@@ -188,7 +188,7 @@ function setSelected(id) {
   } else {
     const p=partData[selected];
     partTitle.textContent=p.title;partDescription.textContent=p.description;partSpec.textContent=p.spec;
-    outline=new THREE.BoxHelper(partGroups[selected],0x72e9e4);
+    outline=new THREE.BoxHelper(partGroups[selected],0x0b4f7c);
     outline.material.transparent=true;outline.material.opacity=.72;
     outline.material.depthTest=false;outline.renderOrder=15;
     scene.add(outline);
@@ -198,13 +198,13 @@ function buildScene() {
   scene=new THREE.Scene();
   sceneRoot=new THREE.Group();
   scene.add(sceneRoot);
-  scene.add(new THREE.HemisphereLight(0xc7e7f0,0x263548,2.0));
-  const key=new THREE.DirectionalLight(0xfff5e8,3.1);key.position.set(4,8,7);scene.add(key);
-  const rim=new THREE.DirectionalLight(0x69d8e2,2);rim.position.set(-4,4,-6);scene.add(rim);
-  const rose=new THREE.DirectionalLight(0xe66e89,.8);rose.position.set(-3,2,5);scene.add(rose);
-  const grid=new THREE.GridHelper(10,20,0x34788a,0x234255);grid.position.y=-.09;
+  scene.add(new THREE.HemisphereLight(0xffffff,0xb8c4cf,2.0));
+  const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(4,8,7);scene.add(key);
+  const rim=new THREE.DirectionalLight(0xdbe7f0,2);rim.position.set(-4,4,-6);scene.add(rim);
+  const rose=new THREE.DirectionalLight(0xffffff,.8);rose.position.set(-3,2,5);scene.add(rose);
+  const grid=new THREE.GridHelper(10,20,0x9fb3c4,0xd7dee5);grid.position.y=-.09;
   grid.material.transparent=true;grid.material.opacity=.27;scene.add(grid);
-  const shadow=new THREE.Mesh(new THREE.CircleGeometry(2.55,48),new THREE.MeshBasicMaterial({color:0x000d16,transparent:true,opacity:.18,depthWrite:false}));
+  const shadow=new THREE.Mesh(new THREE.CircleGeometry(2.55,48),new THREE.MeshBasicMaterial({color:0x1a2733,transparent:true,opacity:.18,depthWrite:false}));
   shadow.rotation.x=-Math.PI/2;shadow.position.y=-.06;scene.add(shadow);
   buildFrame();buildGuard();buildGear();buildShaft();buildDrive();buildSensor();
 }

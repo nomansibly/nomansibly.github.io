@@ -2,16 +2,16 @@
 
 [Open the portfolio](https://nomansibly.github.io/) · [GitHub](https://github.com/nomansibly) · [LinkedIn](https://www.linkedin.com/in/nomansibly/)
 
-A hand-built, responsive portfolio for mechanical engineering, CFD, thermal systems, aerospace research and engineering project work.
+Portfolio of Sibly Noman, B.Eng. Mechanical Engineering student at Savonia UAS, Kuopio (graduating 2027), applying for summer 2027 trainee and intern roles in mechanical design, CFD/thermal engineering and aerospace systems. Based in Kuopio; able to relocate to Espoo/Helsinki for summer 2027. English fluent, Finnish basic.
 
 ## Website
 
-- Five bookmarkable hash tabs: portfolio, hardware & CAD, research & papers, blog & reviews, and about & CV.
-- Project notes and all 20 complete technical articles open through shareable deep links.
+- Six bookmarkable hash tabs: work, hardware & CAD, research, field notes, about & CV, and credentials.
+- Six selected projects lead the work page (CubeSat antenna research, hydraulic test bench, Indoor Air CFD, micro-TBM, A350 study, ThermoDC); two further projects sit in a collapsed "Other work" section. All 20 technical field notes open through shareable deep links, with three featured and the rest in a collapsed archive.
 - Article references link to standards, primary literature and official manufacturer or regulator information where available.
 - Filterable project and article cards; selected source plots and project schematics; explicit model limits.
 - Downloadable CV PDF, light/dark theme, responsive navigation and reduced-motion support.
-- Plain HTML, CSS and JavaScript; no build step, tracking, external font service or runtime framework.
+- Plain HTML, CSS and JavaScript; no build step, tracking, external font service, remote article feed or runtime framework. System fonts only.
 
 ## Updating content
 
